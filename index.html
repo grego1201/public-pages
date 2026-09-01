@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escapada en camper — Los Serranos</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/iconfont/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F6E9D6;
+    --cream-dark:#E4C9A4;
+    --ink:#2C2C2A;
+    --ink-soft:#5F5E5A;
+    --ink-mute:#888780;
+    --border:#D8CBB4;
+    --border-strong:#C7A98A;
+    --sun:#D9723D;
+    --sun-soft:#F0C6A6;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    padding:40px 16px;
+    background:#EDE4D3;
+    font-family:'Inter', sans-serif;
+    color:var(--ink);
+    display:flex;
+    justify-content:center;
+  }
+  .poster{
+    width:100%;
+    max-width:760px;
+    background:#FBF6EC;
+    border:0.5px solid var(--border);
+    border-radius:4px;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(0,0,0,0.12);
+  }
+  .header{
+    padding:2.5rem 2rem 1.5rem;
+    text-align:center;
+    background:var(--cream);
+  }
+  .eyebrow{
+    font-size:11px;
+    font-weight:600;
+    color:var(--ink-soft);
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    margin:0 0 8px;
+  }
+  h1{
+    font-family:'Lora', serif;
+    font-weight:400;
+    font-size:44px;
+    color:var(--ink);
+    margin:0;
+    letter-spacing:0.01em;
+  }
+  .subtitle{
+    font-size:12px;
+    color:var(--ink-mute);
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    margin:10px 0 0;
+  }
+  svg{display:block;}
+
+  .navbar{
+    display:flex;
+    background:var(--cream-dark);
+    border-top:0.5px solid var(--border-strong);
+    border-bottom:0.5px solid var(--border-strong);
+  }
+  .navbtn{
+    flex:1;
+    border:none;
+    background:transparent;
+    padding:14px 8px;
+    font-family:'Inter', sans-serif;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    cursor:pointer;
+    position:relative;
+    transition:color .2s;
+  }
+  .navbtn .num{
+    font-family:'Lora', serif;
+    font-weight:400;
+    font-size:11px;
+    display:block;
+    color:var(--ink-mute);
+    letter-spacing:0;
+    text-transform:none;
+    margin-bottom:2px;
+  }
+  .navbtn.active{ color:var(--ink); }
+  .navbtn::after{
+    content:'';
+    position:absolute;
+    left:0; right:0; bottom:-1px;
+    height:3px;
+    background:transparent;
+    transition:background .2s;
+  }
+  .navbtn.active::after{ background:var(--sun); }
+  .navbtn:hover{ color:var(--ink); }
+
+  .panel{ display:none; animation:fade .35s ease; }
+  .panel.active{ display:block; }
+  @keyframes fade{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+
+  .day-photo{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    display:block;
+  }
+  .day-body{ padding:1.75rem 2rem 1rem; }
+  .day-title{
+    font-family:'Lora', serif;
+    font-size:24px;
+    margin:0 0 4px;
+  }
+  .day-sub{
+    font-size:12px;
+    color:var(--ink-mute);
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    margin:0 0 20px;
+  }
+
+  .timeline{ position:relative; padding-left:26px; }
+  .timeline::before{
+    content:'';
+    position:absolute;
+    left:8px; top:6px; bottom:6px;
+    width:1px;
+    background:var(--border-strong);
+  }
+  .stop{ position:relative; margin-bottom:18px; }
+  .stop:last-child{ margin-bottom:0; }
+  .stop::before{
+    content:'';
+    position:absolute;
+    left:-26px; top:4px;
+    width:9px; height:9px;
+    border-radius:50%;
+    background:var(--sun);
+    border:2px solid #FBF6EC;
+    box-shadow:0 0 0 1px var(--border-strong);
+  }
+  .stop-time{
+    font-size:11px;
+    font-weight:600;
+    color:var(--sun);
+    letter-spacing:0.04em;
+    margin:0 0 2px;
+  }
+  .stop-title{
+    font-size:14px;
+    font-weight:500;
+    color:var(--ink);
+    margin:0 0 3px;
+  }
+  .stop-title i{ font-size:15px; vertical-align:-2px; margin-right:6px; color:var(--ink-mute); }
+  .stop-desc{
+    font-size:12.5px;
+    color:var(--ink-mute);
+    margin:0;
+    line-height:1.5;
+  }
+
+  .footer{
+    padding:1rem 2rem 1.25rem;
+    text-align:center;
+    font-size:12px;
+    color:var(--ink-mute);
+    letter-spacing:0.04em;
+    border-top:0.5px solid var(--border);
+    margin-top:0.5rem;
+  }
+  .footer i{font-size:14px; vertical-align:-2px; margin-right:5px;}
+  .attribution{
+    padding:0.5rem 2rem 1.25rem;
+    text-align:center;
+    font-size:10px;
+    color:var(--ink-mute);
+  }
+  @media (max-width:560px){
+    h1{font-size:32px;}
+    .navbtn{font-size:11px; padding:12px 4px;}
+    .day-photo{height:150px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="poster">
+
+  <div class="header">
+    <p class="eyebrow">Escapada en camper</p>
+    <h1>Los Serranos</h1>
+    <p class="subtitle">Viernes &mdash; domingo &nbsp;&middot;&nbsp; a 1h de Xirivella</p>
+  </div>
+
+  <nav class="navbar">
+    <button class="navbtn active" data-day="1"><span class="num">01</span>Viernes</button>
+    <button class="navbtn" data-day="2"><span class="num">02</span>Sabado</button>
+    <button class="navbtn" data-day="3"><span class="num">03</span>Domingo</button>
+  </nav>
+
+  <div id="panel-1" class="panel active">
+    <img class="day-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Castillo%20Chulilla%20(1).JPG" alt="Castillo de Chulilla">
+    <div class="day-body">
+      <p class="day-title">Viernes &middot; llegada a Chulilla</p>
+      <p class="day-sub">55 km desde Xirivella &middot; ~1h de ruta</p>
+      <div class="timeline">
+        <div class="stop">
+          <p class="stop-time">17:00</p>
+          <p class="stop-title"><i class="ti ti-steering-wheel"></i>Salida desde Xirivella</p>
+          <p class="stop-desc">Ruta por la CV-35 y CV-395, unos 55 km.</p>
+        </div>
+        <div class="stop">
+          <p class="stop-time">18:15</p>
+          <p class="stop-title"><i class="ti ti-tent"></i>Llegada al area de autocaravanas</p>
+          <p class="stop-desc">Aparcar y conectar servicios: agua y vaciado gratis, sin electricidad.</p>
+        </div>
+        <div class="stop">
+          <p class="stop-time">19:00</p>
+          <p class="stop-title"><i class="ti ti-building-castle"></i>Paseo por el casco antiguo</p>
+          <p class="stop-desc">Callejuelas blancas y mirador del castillo arabe con buena luz de atardecer.</p>
+        </div>
+        <div class="stop">
+          <p class="stop-time">21:00</p>
+          <p class="stop-title"><i class="ti ti-tools-kitchen-2"></i>Cena en el pueblo</p>
+          <p class="stop-desc">Terrazas en la plaza de la Baronia, ambiente tranquilo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="panel-2" class="panel">
+    <img class="day-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Chelva-%20la%20Pe%C3%B1a%20Cortada%20(4913402469).jpg" alt="Acueducto romano de Pena Cortada, Chelva">
+    <div class="day-body">
+      <p class="day-title">Sabado &middot; Chulilla y Chelva</p>
+      <p class="day-sub">Canon del Turia por la manana, acueducto romano por la tarde</p>
+      <div class="timeline">
+        <div class="stop">
+          <p class="stop-time">08:30</p>
+          <p class="stop-title"><i class="ti ti-walk"></i>Ruta de los puentes colgantes</p>
+          <p class="stop-desc">Sendero circular por el canon del Turia, 2-3h. Mejor pronto por el calor.</p>
+        </div>
+        <div class="stop">
+          <p class="stop-time">11:30</p>
+          <p class="stop-title"><i class="ti ti-swimming"></i>Bano en el Charco Azul</p>
+          <p class="stop-desc">Poza de aguas turquesas formada por un antiguo azud arabe.</p>
+        </div>
+        <div class="stop">
+          <p class="stop-time">14:00</p>
+          <p class="stop-title"><i class="ti ti-tools-kitchen-2"></i>Comida en Chulilla</p>
+          <p class="stop-desc">Recuperar fuerzas antes de mover la camper.</p>
+        </div>
+        <div class="stop">
+          <p class="stop-time">16:30</p>
+          <p class="stop-title"><i class="ti ti-car"></i>Traslado a Chelva</p>
+          <p class="stop-desc">Unos 20 minutos de carretera.</p>
+        </div>
+        <div class="stop">
+          <p class="stop-time">17:30</p>
+          <p class="stop-title"><i class="ti ti-bridge"></i>Acueducto de Pena Cortada</p>
+          <p class="stop-desc">Ruta del Agua junto a los restos del acueducto romano, tramo corto a ultima hora.</p>
+        </div>
+        <div class="stop">
+          <p class="stop-time">20:30</p>
+          <p class="stop-title"><i class="ti ti-tent"></i>Pernocta en Chelva</p>
+          <p class="stop-desc">Zona de aparcamiento para autocaravanas en el pueblo, o vuelta a Chulilla.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="panel-3" class="panel">
+    <img class="day-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Parque%20Natural%20Chera-Sot%20de%20Chera.jpg" alt="Parque natural de Chera-Sot de Chera">
+    <div class="day-body">
+      <p class="day-title">Domingo &middot; Sot de Chera y vuelta</p>
+      <p class="day-sub">Ultima ruta antes de volver a Xirivella</p>
+      <div class="timeline">
+        <div class="stop">
+          <p class="stop-time">09:00</p>
+          <p class="stop-title"><i class="ti ti-mountain"></i>Canon de Sot de Chera</p>
+          <p class="stop-desc">Sendero corto y espectacular entre paredes de roca, ideal a media manana.</p>
+        </div>
+        <div class="stop">
+          <p class="stop-time">11:30</p>
+          <p class="stop-title"><i class="ti ti-droplet"></i>Cascada de Domeno (opcional)</p>
+          <p class="stop-desc">Parada rapida de camino, salto de agua de 30 metros.</p>
+        </div>
+        <div class="stop">
+          <p class="stop-time">13:30</p>
+          <p class="stop-title"><i class="ti ti-tools-kitchen-2"></i>Comida de despedida</p>
+          <p class="stop-desc">Ultima parada en algun pueblo de la ruta antes de volver.</p>
+        </div>
+        <div class="stop">
+          <p class="stop-time">16:00</p>
+          <p class="stop-title"><i class="ti ti-home"></i>Vuelta a Xirivella</p>
+          <p class="stop-desc">Ruta de regreso, aproximadamente 1h.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span><i class="ti ti-sun"></i>34&ndash;35&deg;, sin lluvia</span>
+    &nbsp;&nbsp;&middot;&nbsp;&nbsp;
+    <span><i class="ti ti-route"></i>15&ndash;20 min entre pueblos</span>
+  </div>
+
+  <div class="attribution">Fotos: Wikimedia Commons (CC BY-SA)</div>
+
+</div>
+
+<script>
+  var buttons = document.querySelectorAll('.navbtn');
+  var panels = document.querySelectorAll('.panel');
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var day = btn.getAttribute('data-day');
+      buttons.forEach(function(b){ b.classList.remove('active'); });
+      panels.forEach(function(p){ p.classList.remove('active'); });
+      btn.classList.add('active');
+      document.getElementById('panel-' + day).classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
