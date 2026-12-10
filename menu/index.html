@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F4EEE3">
+<title>Menú semanal</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4EEE3;
+    --card:#FFFCF6;
+    --ink:#26241F;
+    --ink-soft:#5E5A51;
+    --ink-mute:#8B867B;
+    --line:#E3D9C6;
+    --accent:#B4532A;
+    --accent-soft:#F6DCCB;
+    --green:#3F6B4E;
+    --green-soft:#DDEAD9;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:120px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Inter',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 64px}
+
+  header{position:sticky;top:0;z-index:10;background:rgba(244,238,227,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .bar{max-width:760px;margin:0 auto;padding:14px 16px 10px;display:flex;align-items:center;gap:12px}
+  .bar h1{font:600 20px/1.2 'Fraunces',serif;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  select{font:500 14px 'Inter',sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 30px 7px 12px;appearance:none;-webkit-appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235E5A51' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;max-width:52vw}
+  nav{max-width:760px;margin:0 auto;padding:0 16px 10px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav a{flex:none;text-decoration:none;color:var(--ink-soft);font-size:13px;font-weight:500;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+  nav a:active{background:var(--accent-soft)}
+
+  .today{margin:20px 0 8px;background:var(--ink);color:#FBF6EC;border-radius:var(--radius);padding:18px 18px 16px}
+  .today .eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#D9C9AE;margin:0 0 4px}
+  .today .train{font-size:14px;color:#D9C9AE;margin:0 0 14px}
+  .today .meal{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:10px 0;border-top:1px solid rgba(255,255,255,.14)}
+  .today .meal span{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#E9A98A;padding-top:2px}
+  .today .meal div{font:500 17px/1.35 'Fraunces',serif}
+  .today em{font-family:'Inter',sans-serif;font-size:13px;font-style:normal;color:#BDB09A;display:block;margin-top:2px}
+
+  #content h1{display:none}
+  section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:4px 18px 14px;margin:16px 0}
+  h2{font:600 21px/1.25 'Fraunces',serif;margin:16px 0 10px}
+  h3{font:600 17px/1.3 'Fraunces',serif;margin:0}
+  p{margin:10px 0}
+  strong{font-weight:600}
+  em{color:var(--ink-soft)}
+  blockquote{margin:16px 0 0;padding:12px 16px;background:var(--accent-soft);border-radius:var(--radius);color:#5A3220;font-size:14px}
+  blockquote p{margin:4px 0}
+  ul{padding-left:20px;margin:8px 0}
+  li{margin:6px 0}
+
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+  td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr.is-today td{background:var(--green-soft)}
+  @media (max-width:640px){
+    table thead{display:none}
+    table,tbody,tr,td{display:block;width:100%}
+    tr{border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}
+    td{border:0;padding:6px 12px;display:grid;grid-template-columns:72px 1fr;gap:8px}
+    td::before{content:attr(data-label);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-mute);font-weight:600;padding-top:2px}
+    td:first-child{background:#F1EADC;font-family:'Fraunces',serif;font-size:16px;padding:8px 12px}
+    td:first-child::before{display:none}
+    td:first-child{grid-template-columns:1fr}
+    tr.is-today td:first-child{background:var(--green);color:#fff}
+    tr.is-today td{background:var(--green-soft)}
+  }
+
+  details{border-top:1px solid var(--line)}
+  details:first-of-type{border-top:0}
+  summary{list-style:none;cursor:pointer;padding:12px 0;display:flex;align-items:center;justify-content:space-between}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:'';width:9px;height:9px;border-right:2px solid var(--ink-mute);border-bottom:2px solid var(--ink-mute);transform:rotate(45deg);transition:transform .2s;margin-right:4px}
+  details[open] summary::after{transform:rotate(-135deg)}
+  details .body{padding-bottom:6px}
+  .badge{font:600 10px 'Inter',sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--green);color:#fff;border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+
+  #compra li{cursor:pointer;-webkit-tap-highlight-color:transparent;padding:2px 0}
+  #compra li.done{color:var(--ink-mute);text-decoration:line-through}
+  #compra li.done strong{color:var(--ink-mute)}
+  .hint{font-size:12px;color:var(--ink-mute);margin:2px 0 8px}
+
+  .status{text-align:center;color:var(--ink-mute);padding:48px 0}
+  footer{text-align:center;color:var(--ink-mute);font-size:12px;margin-top:24px}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1 id="title">Menú semanal</h1>
+    <select id="week" aria-label="Semana"></select>
+  </div>
+  <nav id="nav"></nav>
+</header>
+
+<main class="wrap">
+  <div id="today"></div>
+  <div id="content"><p class="status">Cargando menú…</p></div>
+  <footer>Recetas para 2 · se actualiza cada semana</footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script>
+(function(){
+  const DAYS_SHORT = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  const DAYS_LONG  = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+  const now = new Date();
+  const todayISO = [now.getFullYear(), String(now.getMonth()+1).padStart(2,'0'), String(now.getDate()).padStart(2,'0')].join('-');
+
+  const $ = s => document.querySelector(s);
+  const store = {
+    get(k){ try{ return JSON.parse(localStorage.getItem(k)) }catch(e){ return null } },
+    set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)) }catch(e){} }
+  };
+  const slug = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim().split(' ')[0] || 'sec';
+
+  let weeks = [];
+
+  fetch('menus/index.json', {cache:'no-cache'})
+    .then(r => r.json())
+    .then(list => {
+      weeks = list.slice().sort((a,b) => a.start < b.start ? 1 : -1); // newest first
+      const sel = $('#week');
+      weeks.forEach(w => { const o = document.createElement('option'); o.value = w.file; o.textContent = w.label; sel.appendChild(o); });
+
+      const fromHash = decodeURIComponent(location.hash.slice(1));
+      const current = weeks.find(w => w.file === fromHash)
+        || weeks.find(w => w.start <= todayISO && todayISO <= w.end)
+        || weeks.find(w => w.start <= todayISO)
+        || weeks[weeks.length-1];
+      sel.value = current.file;
+      sel.addEventListener('change', () => { history.replaceState(null,'','#'+sel.value); load(weeks.find(w => w.file === sel.value)); window.scrollTo(0,0); });
+      load(current);
+    })
+    .catch(() => { $('#content').innerHTML = '<p class="status">No se ha podido cargar el listado de menús.</p>'; });
+
+  function load(week){
+    $('#content').innerHTML = '<p class="status">Cargando menú…</p>';
+    $('#today').innerHTML = '';
+    fetch('menus/' + week.file, {cache:'no-cache'})
+      .then(r => { if(!r.ok) throw 0; return r.text(); })
+      .then(md => render(md, week))
+      .catch(() => { $('#content').innerHTML = '<p class="status">No se ha podido cargar este menú.</p>'; });
+  }
+
+  function render(md, week){
+    const tmp = document.createElement('div');
+    tmp.innerHTML = marked.parse(md);
+
+    const h1 = tmp.querySelector('h1');
+    $('#title').textContent = h1 ? h1.textContent : week.label;
+    document.title = 'Menú · ' + week.label;
+
+    // Group content into sections by h2
+    const out = document.createElement('div');
+    let sec = null;
+    const nav = $('#nav'); nav.innerHTML = '';
+    Array.from(tmp.childNodes).forEach(node => {
+      if (node.nodeName === 'H2') {
+        sec = document.createElement('section');
+        const id = slug(node.textContent.replace(/^[^\p{L}]+/u,''));
+        sec.id = id;
+        out.appendChild(sec);
+        const a = document.createElement('a'); a.href = '#'+id; a.textContent = node.textContent;
+        a.addEventListener('click', e => { e.preventDefault(); document.getElementById(id).scrollIntoView(); });
+        nav.appendChild(a);
+      }
+      (sec || out).appendChild(node);
+    });
+
+    const isThisWeek = week.start <= todayISO && todayISO <= week.end;
+    const dow = now.getDay();
+
+    // Responsive table labels + today highlight
+    out.querySelectorAll('table').forEach(t => {
+      const heads = Array.from(t.querySelectorAll('thead th')).map(th => th.textContent.trim());
+      t.querySelectorAll('tbody tr').forEach(tr => {
+        Array.from(tr.children).forEach((td,i) => td.setAttribute('data-label', heads[i] || ''));
+        const first = tr.children[0] ? tr.children[0].textContent : '';
+        const re = new RegExp('(^|\\s)' + DAYS_SHORT[dow] + '\\s*' + now.getDate() + '(\\D|$)');
+        if (isThisWeek && re.test(first)) { tr.classList.add('is-today'); showToday(tr, heads); }
+      });
+    });
+
+    // Collapsible recipes per day (h3)
+    out.querySelectorAll('section').forEach(s => {
+      const h3s = s.querySelectorAll(':scope > h3');
+      if (!h3s.length) return;
+      h3s.forEach(h3 => {
+        const det = document.createElement('details');
+        const sum = document.createElement('summary');
+        const title = document.createElement('h3'); title.innerHTML = h3.innerHTML;
+        const isToday = isThisWeek && h3.textContent.trim().toLowerCase().startsWith(DAYS_LONG[dow].toLowerCase());
+        if (isToday) { title.insertAdjacentHTML('beforeend','<span class="badge">Hoy</span>'); det.open = true; }
+        sum.appendChild(title); det.appendChild(sum);
+        const body = document.createElement('div'); body.className = 'body'; det.appendChild(body);
+        let n = h3.nextSibling;
+        while (n && n.nodeName !== 'H3') { const next = n.nextSibling; body.appendChild(n); n = next; }
+        h3.replaceWith(det);
+      });
+      if (!s.querySelector('details[open]')) { const d = s.querySelector('details'); if (d && !isThisWeek) d.open = true; }
+    });
+
+    // Shopping list: tap to tick, remembered per week on this device
+    const compra = out.querySelector('#compra');
+    if (compra) {
+      const key = 'menu-compra-' + week.file;
+      const done = new Set(store.get(key) || []);
+      const items = compra.querySelectorAll('li');
+      items.forEach((li,i) => {
+        if (done.has(i)) li.classList.add('done');
+        li.addEventListener('click', () => {
+          li.classList.toggle('done');
+          li.classList.contains('done') ? done.add(i) : done.delete(i);
+          store.set(key, Array.from(done));
+        });
+      });
+      const h2 = compra.querySelector('h2');
+      if (h2 && items.length) h2.insertAdjacentHTML('afterend','<p class="hint">Toca una línea para tacharla.</p>');
+    }
+
+    $('#content').innerHTML = '';
+    $('#content').appendChild(out);
+  }
+
+  function showToday(tr, heads){
+    const cells = Array.from(tr.children).map(td => td.innerHTML);
+    const idx = name => heads.findIndex(h => h.toLowerCase().startsWith(name));
+    const iTrain = idx('entren') >= 0 ? idx('entren') : idx('carga');
+    const iComida = idx('comida'), iCena = idx('cena');
+    let html = '<div class="today"><p class="eyebrow">Hoy · ' + tr.children[0].textContent.trim() + '</p>';
+    if (iTrain >= 0) html += '<p class="train">🏃 ' + tr.children[iTrain].textContent.trim() + '</p>';
+    [['Comida',iComida],['Cena',iCena]].forEach(([label,i]) => {
+      if (i >= 0) html += '<div class="meal"><span>' + label + '</span><div>' + cells[i] + '</div></div>';
+    });
+    $('#today').innerHTML = html + '</div>';
+  }
+})();
+</script>
+</body>
+</html>
