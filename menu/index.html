@@ -65,11 +65,10 @@
     table thead{display:none}
     table,tbody,tr,td{display:block;width:100%}
     tr{border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}
-    td{border:0;padding:6px 12px;display:grid;grid-template-columns:72px 1fr;gap:8px}
-    td::before{content:attr(data-label);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-mute);font-weight:600;padding-top:2px}
+    td{border:0;padding:8px 12px;display:block}
+    td::before{content:attr(data-label);display:block;margin-bottom:2px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-mute);font-weight:600}
     td:first-child{background:#F1EADC;font-family:'Fraunces',serif;font-size:16px;padding:8px 12px}
     td:first-child::before{display:none}
-    td:first-child{grid-template-columns:1fr}
     tr.is-today td:first-child{background:var(--green);color:#fff}
     tr.is-today td{background:var(--green-soft)}
   }
